@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+*{
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Nunito Sans", sans-serif;
+}
+:root {
+  --taupe: #b09e99ff;
+  --soft-blush: #fee9e1ff;
+  --peach-fuzz: #fad4c0ff;
+  --tropical-teal: #64b6acff;
+  --icy-aqua: #c0fdfbff;
+}
+body {
+  background: var(--soft-blush); /* Make overall page background consistent to avoid white gaps */
+  min-height: 100vh; /* Ensure footer sits at bottom when content is short */
+  display: flex;
+  flex-direction: column;
+}
+/*Estilo barra de navegacion*/
+.navbar {
+  background: var(--tropical-teal);
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  margin-bottom: 10px;
+  /* Removed bottom margin to eliminate gap before carousel */
+}
+@media screen and (min-width: 961px) {
+  header,
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Keep navbar above page content on desktop */
+  }
+}
+
+.navbar__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Center logo/icon vertically within navbar */
+  height: 80px;
+  z-index: 1;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+#navbar__logo {
+  color: #000;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 2rem;
+}
+
+#navbar__logo .material-symbols-outlined {
+  font-size: 4.25rem; /* Large but fits navbar height */
+  color: #000; /* Make navbar icon black and larger */
+}
+
+.logo {
+  margin-right: 0.5rem;
+}
+
+main {
+  padding: 0 16px;
+  background: var(--soft-blush);
+  flex: 1 0 auto; /* Let main grow to push footer down */
+}
+
+@media screen and (min-width: 961px) {
+  main {
+    padding: 0 40px; /* Added horizontal padding on desktop so main content breathes */
+  }
+}
+
+#carouselExampleAutoplaying {
+  margin-bottom: 2.5rem; /* Added gap between carousel and marketing section */
+}
+#carouselExampleAutoplaying .carousel-inner,
+#carouselExampleAutoplaying .carousel-item img {
+  max-height: 480px;
+  object-fit: cover;
+  /* Capped carousel height so it doesn't consume the entire viewport */
+}
+/* Mobile banner shown instead of carousel */
+.mobile-hero {
+  display: none;
+}
+.mobile-hero__img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 960px) {
+  #carouselExampleAutoplaying {
+    display: none !important; /* Hide carousel on mobile even if Bootstrap sets display */
+  }
+  .mobile-hero {
+    display: block; /* Show banner on mobile */
+    margin-bottom: 1.5rem; /* Give the banner breathing room */
+  }
+}
+
+#myCarousel {
+  margin-bottom: 2.5rem; /* Added space below carousel */
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  text-align: center;
+   font-family: "Nunito Sans", sans-serif;
+}
+
+.navbar__item {
+  height: 80px;
+}
+
+.navbar__links {
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0 1rem;
+  height: 100%;
+  text-transform: uppercase; /* Uppercase nav text */
+}
+
+.navbar__links:hover {
+  color: #f77062;
+  transition: all 0.3s ease;
+}
+
+@media screen and (max-width: 960px) {
+  .navbar__container {
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    padding: 0;
+  }
+
+  .navbar__menu {
+    display: grid;
+    grid-template-columns: auto;
+    margin: 0;
+    width: 100%;
+    position: absolute;
+    top: -1000px;
+    opacity: 0;
+    transition: all 0.5s ease;
+    height: 50vh;
+    z-index: -1;
+  }
+
+  .navbar__menu.active {
+    background: var(--tropical-teal);
+    top: 100%;
+    opacity: 1;
+    transition: all 0.5s ease;
+    z-index: 99;
+    height: 70vh;
+    font-size: 1.6rem;
+  }
+
+  #navbar__logo {
+    padding-left: 25px;
+  }
+
+  .navbar__toggle .bar {
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background: #000;
+  }
+
+  .navbar__item {
+    width: 100%;
+  }
+
+  .navbar__links {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    display: table;
+  }
+
+  #mobile-menu {
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    transform: translate(5%, 20%);
+  }
+
+  .navbar__toggle .bar {
+    display: block;
+    cursor: pointer;
+  }
+
+  #mobile-menu.is-active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  #mobile-menu.is-active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  #mobile-menu.is-active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/* Center align the text within the three columns below the carousel */
+.marketing .col-lg-4 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.marketing .col-lg-4 h2 {
+  min-height: 64px; /* Normalize heading height so buttons align */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* rtl:begin:ignore */
+.marketing .col-lg-4 p {
+  margin-right: .75rem;
+  margin-left: .75rem;
+  min-height: 72px; /* Force equal text block height so buttons align across cards */
+}
+/* rtl:end:ignore */
+
+
+/* Featurettes
+------------------------- */
+
+.featurette-divider {
+  margin: 5rem 0; /* Space out the Bootstrap <hr> more */
+}
+
+.featurette-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover; /* Force featurette images to center-crop into a landscape/banner shape */
+  display: block;
+  margin: 0 auto;
+}
+
+.tips-img {
+  width: 100%;
+  max-width: 500px;
+  height: 500px;
+  object-fit: cover; /* Keep info & tips images at 500x500 and centered */
+  display: block;
+  margin: 0 auto;
+}
+
+.recent-content .card-img-top {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; /* Center-crop card images into a landscape/banner shape */
+  display: block;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid var(--taupe); /* Taupe border on cards, text remains black */
+}
+
+.recent-content {
+  margin-bottom: 0; /* Remove extra space before footer */
+  padding-bottom: 0;
+}
+.recent-content .row {
+  --bs-gutter-y: 1rem; /* Slightly tighter vertical gap to reduce footer gap */
+  margin-bottom: 0;
+}
+
+.card .card-img-top {
+  max-height: 260px;
+  object-fit: cover; /* Keep recipe listing images in a wide banner shape */
+}
+
+footer {
+  background: var(--taupe);
+  margin: 0 !important; /* Override Bootstrap footer margins to remove gap */
+  padding: 1rem 0; /* Keep some vertical breathing room without a gap */
+}
+
+/* Remove Bootstrap utility margin on footers using .my-4 to kill the bottom gap */
+footer.py-3.my-4 {
+  margin-top: 2.5rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* Footer alignment and spacing */
+footer.d-flex {
+  justify-content: center; /* Center footer text horizontally */
+  padding-left: 1.5rem; /* Space logo/text from left edge */
+  padding-right: 1.5rem; /* Space social icons from right edge */
+}
+footer .logo {
+  margin-left: 0;
+  margin-right: 0.75rem; /* Space between logo and text */
+}
+footer .nav {
+  margin-right: 0.75rem; /* Pull social icons away from the right edge */
+}
+
+.btn-primary,
+.btn-secondary {
+  background-color: var(--tropical-teal);
+  border-color: var(--tropical-teal);
+  color: #fff;
+}
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-primary:focus,
+.btn-secondary:focus {
+  background-color: #4c8d87; /* Slightly darker for hover/active */
+  border-color: #4c8d87;
+}
+
+/* Thin out the marketing headings */
+/* rtl:begin:remove */
+.featurette-heading {
+  letter-spacing: -.05rem;
+}
+
+/* rtl:end:remove */
+
+/* RESPONSIVE CSS
+-------------------------------------------------- */
+
+@media (min-width: 40em) {
+  /* Bump up size of carousel content */
+  .carousel-caption p {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .featurette-heading {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 62em) {
+  .featurette-heading {
+    margin-top: 7rem;
+  }
+}
+
+
+/* Contact page layout */
+.contact-section {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.contact-card {
+  background: #fff;
+  border: 1px solid var(--taupe);
+  padding: 1.5rem;
+  border-radius: 6px;
+}
+.contact-card label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+.contact-card input,
+.contact-card textarea {
+  background: #f2f2f2;
+  border: 1px solid #e0e0e0;
+  padding: 0.85rem 0.75rem;
+  width: 100%;
+  font-size: 1rem;
+}
+.contact-card textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+.contact-card .form-group {
+  margin-bottom: 1.25rem;
+}
+.contact-card .btn-submit {
+  background: var(--tropical-teal);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 2.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+@media (max-width: 576px) {
+  .contact-card {
+    padding: 1.1rem;
+  }
+  .contact-card .btn-submit {
+    width: 100%;
+    text-align: center;
+  }
+}
+.recipe-card {
+  padding: 0;
+  border: 1px solid var(--taupe); /* Keep recipe card consistent with site palette */
+}
+.recipe-card__img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+.recipe-card__body {
+  padding: 1.5rem;
+}
+.recipe-card__title {
+  margin-bottom: 0.5rem;
+}
+.recipe-card__summary {
+  margin-bottom: 1rem;
+}
+.recipe-card__heading {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+.recipe-card__list {
+  padding-left: 1.2rem;
+  margin-bottom: 0.5rem;
+}
